@@ -35,7 +35,7 @@ Ganti ID sesuai data database. Uji GET, PUT, dan DELETE sesuai kebutuhan. Untuk 
 
 Gunakan project Vercel yang sudah ada, commit/push perubahan ke GitHub, lalu redeploy. Pastikan konfigurasi `POSTGRES_URL`, `JWT_SECRET`, `JWT_EXPIRES`, dan environment production sesuai project lama. Express app tetap diekspor melalui `module.exports = app`. Akses `https://DOMAIN-VERCEL-ANDA/api-docs` dan `/openapi.json`. Server relatif `/api` membuat Swagger mengikuti domain yang sedang dibuka. Aset Swagger UI versi 5.36.0 dimuat dari jsDelivr, sehingga browser membutuhkan akses internet/CDN. Tidak ada dependensi npm tambahan untuk Swagger.
 
-## Perubahan
+## Requirement
 
 - `docs/openapi.json`: OpenAPI 3.0.3, 10 operasi yang sesuai router, schema, request, response, parameter ID, status code, JWT bearer security.
 - `docs/swagger.js`: menyajikan Swagger UI dan JSON OpenAPI sebagai route Express.
