@@ -1,0 +1,1140 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Relasi Perpustakaan",
+    "version": "1.0.0",
+    "description": "REST API untuk Penulis, Genre, dan Komik. Register dan login terlebih dahulu, lalu masukkan nilai token pada tombol Authorize untuk mengakses endpoint yang diproteksi."
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "Server aktif (localhost atau Vercel)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Registrasi dan login penulis"
+    },
+    {
+      "name": "Genre",
+      "description": "CRUD genre"
+    },
+    {
+      "name": "Komik",
+      "description": "CRUD komik dan relasi penulis serta genre"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "example": "Budi"
+          },
+          "email": {
+            "type": "string",
+            "example": "penulis@example.com",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "example": "ContohPassword123!",
+            "format": "password",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "nama",
+          "email",
+          "password"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "penulis@example.com",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "example": "ContohPassword123!",
+            "format": "password",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Penulis": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nama": {
+            "type": "string",
+            "example": "Budi"
+          },
+          "email": {
+            "type": "string",
+            "example": "penulis@example.com",
+            "format": "email"
+          }
+        }
+      },
+      "GenreCreate": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "example": "Fantasi"
+          },
+          "deskripsi": {
+            "type": "string",
+            "example": "Cerita dunia fantasi",
+            "nullable": true
+          }
+        },
+        "required": [
+          "nama"
+        ]
+      },
+      "GenreUpdate": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "example": "Fantasi"
+          },
+          "deskripsi": {
+            "type": "string",
+            "example": "Cerita dunia fantasi",
+            "nullable": true
+          }
+        }
+      },
+      "Genre": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nama": {
+            "type": "string",
+            "example": "Fantasi"
+          },
+          "deskripsi": {
+            "type": "string",
+            "example": "Cerita dunia fantasi",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-08-01T09:00:00.000Z",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "example": "2026-08-01T09:00:00.000Z",
+            "format": "date-time"
+          }
+        }
+      },
+      "KomikCreate": {
+        "type": "object",
+        "properties": {
+          "judul": {
+            "type": "string",
+            "example": "Petualangan Nusantara"
+          },
+          "sinopsis": {
+            "type": "string",
+            "example": "Perjalanan ke dunia fantasi."
+          },
+          "tahun_terbit": {
+            "type": "integer",
+            "example": 2026
+          },
+          "penulis_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "genre_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "example": [
+              1,
+              2
+            ]
+          }
+        },
+        "required": [
+          "judul",
+          "sinopsis",
+          "tahun_terbit",
+          "penulis_id"
+        ]
+      },
+      "KomikUpdate": {
+        "type": "object",
+        "properties": {
+          "judul": {
+            "type": "string",
+            "example": "Petualangan Nusantara"
+          },
+          "sinopsis": {
+            "type": "string",
+            "example": "Perjalanan ke dunia fantasi."
+          },
+          "tahun_terbit": {
+            "type": "integer",
+            "example": 2026
+          },
+          "penulis_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "genre_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "example": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "Komik": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "judul": {
+            "type": "string",
+            "example": "Petualangan Nusantara"
+          },
+          "sinopsis": {
+            "type": "string",
+            "example": "Perjalanan ke dunia fantasi."
+          },
+          "tahun_terbit": {
+            "type": "integer",
+            "example": 2026
+          },
+          "penulis_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-08-01T09:00:00.000Z",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "example": "2026-08-01T09:00:00.000Z",
+            "format": "date-time"
+          },
+          "penulis": {
+            "$ref": "#/components/schemas/Penulis"
+          },
+          "genre": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Genre"
+            }
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Pesan respons"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Login berhasil."
+          },
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiJ9.example.signature"
+          }
+        },
+        "required": [
+          "message",
+          "token"
+        ]
+      },
+      "RegisterResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Registrasi berhasil."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Penulis"
+          }
+        },
+        "required": [
+          "message",
+          "data"
+        ]
+      },
+      "GenreCreated": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Genre berhasil ditambahkan."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Genre"
+          }
+        },
+        "required": [
+          "message",
+          "data"
+        ]
+      },
+      "GenreUpdated": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Genre berhasil diperbarui."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Genre"
+          }
+        },
+        "required": [
+          "message",
+          "data"
+        ]
+      },
+      "KomikCreated": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Komik berhasil ditambahkan."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Komik"
+          }
+        },
+        "required": [
+          "message",
+          "data"
+        ]
+      },
+      "KomikUpdated": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Komik berhasil diperbarui."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Komik"
+          }
+        },
+        "required": [
+          "message",
+          "data"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Registrasi penulis",
+        "operationId": "register",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registrasi berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Nama, email, dan password wajib diisi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Nama, email, dan password wajib diisi."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email sudah terdaftar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Email sudah terdaftar."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login dan dapatkan JWT",
+        "operationId": "login",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Email dan password wajib diisi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Email dan password wajib diisi."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Email atau password salah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Email atau password salah."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/genre": {
+      "get": {
+        "tags": [
+          "Genre"
+        ],
+        "summary": "Ambil seluruh genre",
+        "operationId": "getGenres",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar genre.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Genre"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Genre"
+        ],
+        "summary": "Tambah genre",
+        "operationId": "createGenre",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenreCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Genre berhasil ditambahkan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenreCreated"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Nama genre wajib diisi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Nama genre wajib diisi."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Genre sudah ada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Genre sudah ada."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/genre/{id}": {
+      "put": {
+        "tags": [
+          "Genre"
+        ],
+        "summary": "Perbarui genre",
+        "operationId": "updateGenre",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID entitas.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenreUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Genre berhasil diperbarui.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenreUpdated"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Genre tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Genre tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Genre"
+        ],
+        "summary": "Hapus genre",
+        "operationId": "deleteGenre",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID entitas.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Genre berhasil dihapus.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Genre berhasil dihapus."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Genre tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Genre tidak ditemukan."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Genre masih digunakan oleh komik dan tidak dapat dihapus.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Genre masih digunakan oleh komik dan tidak dapat dihapus."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/komik": {
+      "get": {
+        "tags": [
+          "Komik"
+        ],
+        "summary": "Ambil seluruh komik beserta penulis dan genre",
+        "operationId": "getKomik",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar komik.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Komik"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Komik"
+        ],
+        "summary": "Tambah komik",
+        "operationId": "createKomik",
+        "description": "penulis_id harus mengacu pada penulis yang sudah ada. genre_ids opsional; hanya genre yang ditemukan di database yang dihubungkan.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KomikCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Komik berhasil ditambahkan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KomikCreated"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Penulis tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Penulis tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/komik/{id}": {
+      "put": {
+        "tags": [
+          "Komik"
+        ],
+        "summary": "Perbarui komik",
+        "operationId": "updateKomik",
+        "description": "Jika genre_ids disertakan, relasi genre diganti. Array kosong menghapus seluruh relasi genre. Jika tidak disertakan, relasi genre dipertahankan.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID entitas.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KomikUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Komik berhasil diperbarui.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KomikUpdated"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Komik tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Komik tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Komik"
+        ],
+        "summary": "Hapus komik",
+        "operationId": "deleteKomik",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID entitas.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Komik berhasil dihapus.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Komik berhasil dihapus."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak tersedia, tidak valid, atau kedaluwarsa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Authorization token tidak ditemukan."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Komik tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Komik tidak ditemukan."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server atau inisialisasi database gagal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Database initialization failed."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
